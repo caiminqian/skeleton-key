@@ -1,0 +1,21 @@
+name: Keepalive (Render free tier)
+
+# Render free web services spin down after inactivity; a cold start can take
+# 50s+. Ping both health endpoints every 10 minutes so the app stays warm
+# through the Kiroween judging period (ends 2027-01-29).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health endpoints
+        run: |
+          for path in /boo-board/healthz /cauldron/healthz; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 120 "https://skeleton-key.onrender.com${path}")
+            echo "${path} -> ${code}"
+            test "$code" = "200"
+          done
