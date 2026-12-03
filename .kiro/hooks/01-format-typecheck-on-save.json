@@ -1,0 +1,22 @@
+{
+  "name": "Format and typecheck on save",
+  "version": "1.0.0",
+  "description": "When a TypeScript, CSS, JSON, or Markdown source file is saved, run Prettier and TypeScript strict checks across the scaffold and both apps.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "apps/**/*.ts",
+      "apps/**/*.tsx",
+      "apps/**/*.css",
+      "apps/**/*.mjs",
+      "apps/**/*.json",
+      "packages/**/*.ts",
+      "packages/**/*.json",
+      ".kiro/**/*.md"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "bash scripts/format-and-typecheck.sh"
+  }
+}

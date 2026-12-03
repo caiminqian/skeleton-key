@@ -1,0 +1,12 @@
+{
+  "name": "Verify on task completion",
+  "version": "1.0.0",
+  "description": "When an agent turn completes, run the repository guard, lint, typecheck, unit tests, and the single rate-limiter PBT before calling the task done.",
+  "when": {
+    "type": "agentStop"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "bash scripts/verify.sh"
+  }
+}

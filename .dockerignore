@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+**/.next
+**/data/*.sqlite*
+**/playwright-report
+**/test-results
+.git
+.github
+.kiro
+.kiroween
+docs
+*.md
+!**/README.md
+.env
+.env.*
+!.env.example

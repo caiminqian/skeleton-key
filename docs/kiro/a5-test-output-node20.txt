@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: allows 5 per window, rejects the 6th, resets after the window
+ok 1 - allows 5 per window, rejects the 6th, resets after the window
+  ---
+  duration_ms: 1.079358
+  ...
+# Subtest: never allows more than 5 in any single window (randomized)
+ok 2 - never allows more than 5 in any single window (randomized)
+  ---
+  duration_ms: 2.411362
+  ...
+# Subtest: healthz and list
+ok 3 - healthz and list
+  ---
+  duration_ms: 33.331604
+  ...
+# Subtest: post 201, invalid 400, 6th post 429
+ok 4 - post 201, invalid 400, 6th post 429
+  ---
+  duration_ms: 20.814013
+  ...
+# Subtest: page is served
+ok 5 - page is served
+  ---
+  duration_ms: 3.967048
+  ...
+# Subtest: seeds 3 posts, newest first
+ok 6 - seeds 3 posts, newest first
+  ---
+  duration_ms: 1.94133
+  ...
+# Subtest: adds a trimmed post and lists it first
+ok 7 - adds a trimmed post and lists it first
+  ---
+  duration_ms: 0.235689
+  ...
+# Subtest: rejects empty and over-length text without storing
+ok 8 - rejects empty and over-length text without storing
+  ---
+  duration_ms: 0.190961
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 136.112884

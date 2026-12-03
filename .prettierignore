@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+.next
+**/.next
+package-lock.json
+**/package-lock.json
+data
+**/data
+playwright-report
+test-results
+coverage
+BUILD_BRIEF.md
+BUILD-REPORT.md
+PLAN-opencode-v2.md
