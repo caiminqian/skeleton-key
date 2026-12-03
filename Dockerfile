@@ -8,12 +8,16 @@
 # value at runtime. Local standalone starts are unaffected (BASE_PATH empty).
 
 FROM node:20.19.5-bookworm-slim AS build
+# better-sqlite3 fallback (PLAN §2.4.1): if its prebuild binary cannot be
+# fetched, npm falls back to a node-gyp source build, which needs
+# python3/make/g++. Build-stage only; the runner stays slim.
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
+  && rm -rf /var/lib/apt/lists/*
 WORKDIR /repo
 
 COPY packages/scaffold ./packages/scaffold
 COPY apps/boo-board ./apps/boo-board
 COPY apps/cauldron ./apps/cauldron
-COPY scripts/reverse-proxy.mjs scripts/start.sh ./scripts/
 COPY .npmrc ./.npmrc
 
 WORKDIR /repo/apps/boo-board
@@ -35,10 +39,16 @@ WORKDIR /repo
 COPY --from=build --chown=node:node /repo/packages/scaffold ./packages/scaffold
 COPY --from=build --chown=node:node /repo/apps/boo-board ./apps/boo-board
 COPY --from=build --chown=node:node /repo/apps/cauldron ./apps/cauldron
-COPY --from=build --chown=node:node /repo/scripts ./scripts
+# Copied from the build context (not the build stage) so a proxy/start.sh
+# change does not invalidate the npm ci / build layers above.
+COPY --chown=node:node scripts/reverse-proxy.mjs scripts/start.sh ./scripts/
 COPY --from=build --chown=node:node /repo/.npmrc ./.npmrc
+# Data dirs must be writable by the `node` user at runtime (SQLite files are
+# created on first start). The app trees are already node-owned via
+# COPY --chown above, so only the two data dirs need a (non-recursive)
+# chown — a recursive chown over node_modules/.next hangs on this host.
 RUN mkdir -p /repo/apps/boo-board/data /repo/apps/cauldron/data \
-  && chown -R node:node /repo/apps
+  && chown node:node /repo/apps/boo-board/data /repo/apps/cauldron/data
 
 USER node
 EXPOSE 3000
