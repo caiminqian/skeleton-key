@@ -98,5 +98,9 @@ jobs:
         if: failure()
         with:
           name: playwright-report
-          path: apps/boo-board/playwright-report
+          # The CI reporter is "github", so no playwright-report/ dir is
+          # ever created; test-results/ holds error-context.md + trace.zip.
+          path: |
+            apps/boo-board/playwright-report
+            apps/boo-board/test-results
           retention-days: 7
